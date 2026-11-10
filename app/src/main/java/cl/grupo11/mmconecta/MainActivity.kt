@@ -27,6 +27,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.getValue
 import cl.grupo11.mmconecta.ui.profile.ProfileScreen
 import cl.grupo11.mmconecta.viewmodel.ProfileViewModel
@@ -70,10 +73,20 @@ class MainActivity : ComponentActivity() {
                 NavHost(
                     navController = navController,
                     startDestination = "home",
-                    enterTransition = { fadeIn() },
-                    exitTransition = { fadeOut() },
-                    popEnterTransition = { fadeIn() },
-                    popExitTransition = { fadeOut() }
+                    enterTransition = {
+                        slideInHorizontally(
+                            animationSpec = tween(280),
+                            initialOffsetX = { fullWidth -> fullWidth / 5 }
+                        ) + fadeIn(animationSpec = tween(220))
+                    },
+                    exitTransition = { fadeOut(animationSpec = tween(120)) },
+                    popEnterTransition = { fadeIn(animationSpec = tween(180)) },
+                    popExitTransition = {
+                        slideOutHorizontally(
+                            animationSpec = tween(220),
+                            targetOffsetX = { fullWidth -> fullWidth / 5 }
+                        ) + fadeOut(animationSpec = tween(100))
+                    }
                 ) {
                     composable("profile") {
                         ProfileScreen(profileState, profileViewModel::changeName, profileViewModel::changeEmail,

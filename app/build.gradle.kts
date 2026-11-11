@@ -5,10 +5,10 @@ plugins {
 }
 
 android {
-    namespace = "cl.grupo11.mmconecta"
+    namespace = "cl.michel.mmconecta"
     compileSdk = 35
     defaultConfig {
-        applicationId = "cl.grupo11.mmconecta"
+        applicationId = "cl.michel.mmconecta"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

@@ -20,6 +20,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import cl.michel.mmconecta.repository.LocalProfileRepository
 import cl.michel.mmconecta.repository.LocalFavoritesRepository
+import cl.michel.mmconecta.repository.RemotePostsRepository
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -36,6 +37,8 @@ import cl.michel.mmconecta.viewmodel.ProfileViewModel
 import cl.michel.mmconecta.ui.detail.ContentDetailScreen
 import cl.michel.mmconecta.ui.home.HomeScreen
 import cl.michel.mmconecta.viewmodel.HomeViewModel
+import cl.michel.mmconecta.viewmodel.PostsViewModel
+import cl.michel.mmconecta.ui.posts.PostsScreen
 import cl.michel.mmconecta.ui.theme.MMConectaTheme
 
 class MainActivity : ComponentActivity() {
@@ -56,6 +59,9 @@ class MainActivity : ComponentActivity() {
                 val notificationsViewModel: NotificationsViewModel = viewModel(factory = viewModelFactory {
                     initializer { NotificationsViewModel(SystemContentNotifier(applicationContext)) }
                 })
+                val postsViewModel: PostsViewModel = viewModel(factory = viewModelFactory {
+                    initializer { PostsViewModel(RemotePostsRepository()) }
+                })
                 val photoState by photoViewModel.uiState.collectAsStateWithLifecycle()
                 val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) {
                     photoViewModel.onCameraResult(it)
@@ -67,6 +73,7 @@ class MainActivity : ComponentActivity() {
                     else notificationsViewModel.permissionDenied()
                 }
                 val notificationsState by notificationsViewModel.uiState.collectAsStateWithLifecycle()
+                val postsState by postsViewModel.uiState.collectAsStateWithLifecycle()
                 val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
                 val state by homeViewModel.uiState.collectAsStateWithLifecycle()
                 val navController = rememberNavController()
@@ -104,6 +111,13 @@ class MainActivity : ComponentActivity() {
                                 }
                             })
                     }
+                    composable("novedades-api") {
+                        PostsScreen(
+                            state = postsState,
+                            onRetry = postsViewModel::loadPosts,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
                     composable(
                         route = "detalle/{contentId}",
                         arguments = listOf(navArgument("contentId") { type = NavType.StringType })
@@ -127,7 +141,9 @@ class MainActivity : ComponentActivity() {
                                 } else {
                                     notificationsViewModel.sendTestNotification()
                                 }
-                            })
+                            },
+                            onApiSelected = { navController.navigate("novedades-api") { launchSingleTop = true } }
+                        )
                     }
                 }
             }

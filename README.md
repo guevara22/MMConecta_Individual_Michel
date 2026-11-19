@@ -9,6 +9,7 @@ Este repositorio inicia una continuación individual autorizada del trabajo grup
 ## Funcionalidades demostrables
 
 - Catálogo filtrable por categoría, vista de detalle y favoritos persistentes.
+- Sección de novedades con publicaciones de prueba consumidas desde JSONPlaceholder mediante Retrofit.
 - Perfil con validación de nombre, correo, tipo de negocio e intereses.
 - Persistencia local de perfil, favoritos e imagen de prueba, incluyendo reinicio del perfil guardado.
 - Cámara mediante el recurso nativo del dispositivo y notificación local con permiso en Android 13 o superior.

@@ -35,7 +35,8 @@ fun HomeScreen(state: HomeUiState, onCategorySelected: (String) -> Unit, onConte
     onFavoritesFilterChanged: (Boolean) -> Unit,
     onRetryFavorites: () -> Unit,
     notificationsState: NotificationsUiState,
-    onSendNotification: () -> Unit
+    onSendNotification: () -> Unit,
+    onApiSelected: () -> Unit = {}
 ) {
     Scaffold { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
@@ -54,7 +55,10 @@ fun HomeScreen(state: HomeUiState, onCategorySelected: (String) -> Unit, onConte
                 item {
                     Text("MMConecta", style = MaterialTheme.typography.headlineLarge)
                     Text("Aprende, crea y conecta", style = MaterialTheme.typography.titleMedium)
-                    OutlinedButton(onClick = onProfileSelected) { Text("Mi perfil") }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(onClick = onProfileSelected) { Text("Mi perfil") }
+                        OutlinedButton(onClick = onApiSelected) { Text("Novedades desde API") }
+                    }
                 }
                 item {
                     Text("Conocimiento para tu negocio", style = MaterialTheme.typography.headlineSmall)

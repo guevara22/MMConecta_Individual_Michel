@@ -91,7 +91,8 @@ class MainActivity : ComponentActivity() {
                     composable("profile") {
                         ProfileScreen(profileState, profileViewModel::changeName, profileViewModel::changeEmail,
                             profileViewModel::selectBusiness, profileViewModel::toggleInterest,
-                            profileViewModel::save, onBack = { navController.popBackStack() },
+                            profileViewModel::save, profileViewModel::clearProfile,
+                            onBack = { navController.popBackStack() },
                             photoState = photoState,
                             onTakePhoto = {
                                 try {

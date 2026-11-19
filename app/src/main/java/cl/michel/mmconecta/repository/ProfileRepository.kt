@@ -9,6 +9,7 @@ import java.io.IOException
 interface ProfileRepository {
     suspend fun load(): UserProfile?
     suspend fun save(profile: UserProfile)
+    suspend fun clear()
 }
 
 class LocalProfileRepository(context: Context, preferencesName: String = "profile") : ProfileRepository {
@@ -31,5 +32,11 @@ class LocalProfileRepository(context: Context, preferencesName: String = "profil
             .putStringSet("interests", profile.interests.toSet())
             .commit()
         if (!written) throw IOException("No se pudo guardar el perfil")
+    }
+
+    override suspend fun clear() = withContext(Dispatchers.IO) {
+        if (!preferences.edit().clear().commit()) {
+            throw IOException("No se pudo eliminar el perfil")
+        }
     }
 }

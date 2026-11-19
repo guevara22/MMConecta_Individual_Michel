@@ -10,7 +10,7 @@ Este repositorio inicia una continuación individual autorizada del trabajo grup
 
 - Catálogo filtrable por categoría, vista de detalle y favoritos persistentes.
 - Perfil con validación de nombre, correo, tipo de negocio e intereses.
-- Persistencia local de perfil, favoritos e imagen de prueba.
+- Persistencia local de perfil, favoritos e imagen de prueba, incluyendo reinicio del perfil guardado.
 - Cámara mediante el recurso nativo del dispositivo y notificación local con permiso en Android 13 o superior.
 - Navegación entre catálogo, detalle y perfil con transiciones; mensajes de estado y cambios de favorito animados.
 

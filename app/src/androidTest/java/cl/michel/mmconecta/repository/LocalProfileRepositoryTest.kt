@@ -26,6 +26,8 @@ class LocalProfileRepositoryTest {
             val updated = profile.copy(name = "Ana Nueva", interests = setOf("Pastelería"))
             reopened.save(updated)
             assertEquals(updated, LocalProfileRepository(context, name).load())
+            reopened.clear()
+            assertNull(LocalProfileRepository(context, name).load())
         } finally {
             preferences.edit().clear().commit()
         }

@@ -38,6 +38,7 @@ data class ProfileUiState(
     val errors: ProfileErrors = ProfileErrors(),
     val submitted: Boolean = false,
     val saved: Boolean = false,
+    val cleared: Boolean = false,
     val busy: Boolean = true,
     val storageError: String? = null
 )
@@ -63,7 +64,7 @@ class ProfileViewModel(private val repository: ProfileRepository) : ViewModel() 
         if (uiState.value.busy) return
         mutableState.update {
             val draft = transform(it.draft)
-            it.copy(draft = draft, saved = false,
+            it.copy(draft = draft, saved = false, cleared = false,
                 errors = if (it.submitted) validateProfile(draft) else ProfileErrors())
         }
     }
@@ -80,17 +81,42 @@ class ProfileViewModel(private val repository: ProfileRepository) : ViewModel() 
         if (uiState.value.busy) return
         val profile = uiState.value.draft.let { it.copy(name = it.name.trim(), email = it.email.trim()) }
         val errors = validateProfile(profile)
-        mutableState.update { it.copy(draft = profile, errors = errors, submitted = true, saved = false) }
+        mutableState.update { it.copy(draft = profile, errors = errors, submitted = true, saved = false, cleared = false) }
         if (!errors.isValid) return
         mutableState.update { it.copy(busy = true, storageError = null) }
         viewModelScope.launch {
             try {
                 repository.save(profile)
-                mutableState.update { it.copy(savedProfile = profile, saved = true, busy = false) }
+                mutableState.update { it.copy(savedProfile = profile, saved = true, cleared = false, busy = false) }
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 mutableState.update { it.copy(busy = false, storageError = "No pudimos guardar el perfil. Inténtalo otra vez.") }
+            }
+        }
+    }
+
+    fun clearProfile() {
+        if (uiState.value.busy) return
+        mutableState.update { it.copy(busy = true, storageError = null, saved = false, cleared = false) }
+        viewModelScope.launch {
+            try {
+                repository.clear()
+                mutableState.update {
+                    it.copy(
+                        draft = UserProfile(),
+                        savedProfile = null,
+                        errors = ProfileErrors(),
+                        submitted = false,
+                        saved = false,
+                        cleared = true,
+                        busy = false
+                    )
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                mutableState.update { it.copy(busy = false, storageError = "No pudimos eliminar el perfil. Inténtalo otra vez.") }
             }
         }
     }

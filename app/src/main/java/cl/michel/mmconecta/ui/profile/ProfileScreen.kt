@@ -39,6 +39,7 @@ fun ProfileScreen(
     onBusinessSelected: (String) -> Unit,
     onInterestSelected: (String) -> Unit,
     onSave: () -> Unit,
+    onClearProfile: () -> Unit,
     onBack: () -> Unit,
     photoState: ProfilePhotoUiState,
     onTakePhoto: () -> Unit
@@ -118,10 +119,24 @@ fun ProfileScreen(
                         state.busy -> "Procesando perfil…"
                         state.storageError != null -> state.storageError
                         state.saved -> "Perfil guardado en este dispositivo."
+                        state.cleared -> "Perfil eliminado de este dispositivo."
                         state.submitted && !state.errors.isValid -> "Revisa los campos indicados arriba."
                         else -> null
                     }
                     ProfileFeedback(message, state.storageError != null || (state.submitted && !state.errors.isValid))
+                    if (state.savedProfile != null) {
+                        OutlinedButton(
+                            enabled = !state.busy,
+                            onClick = onClearProfile,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Eliminar datos de prueba")
+                        }
+                        Text(
+                            "Esta acción elimina nombre, correo, negocio e intereses guardados. La imagen de prueba se conserva.",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
                     Text("Los cambios se conservan al cerrar la app después de pulsar Guardar perfil.",
                         style = MaterialTheme.typography.bodySmall)
                 }

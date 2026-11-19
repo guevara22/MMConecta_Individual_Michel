@@ -22,6 +22,10 @@ private class FakeProfileRepository(var profile: UserProfile? = null) : ProfileR
         if (fail) error("Write failed")
         this.profile = profile
     }
+    override suspend fun clear() {
+        if (fail) error("Delete failed")
+        profile = null
+    }
 }
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -117,5 +121,18 @@ class ProfileViewModelTest {
         assertNotNull(vm.uiState.value.storageError)
         assertFalse(vm.uiState.value.busy)
         assertFalse(vm.uiState.value.saved)
+    }
+
+    @Test fun clearProfileRemovesTheSavedDataAndResetsTheForm() {
+        val repository = FakeProfileRepository(valid)
+        val vm = ProfileViewModel(repository)
+
+        vm.clearProfile()
+
+        assertNull(repository.profile)
+        assertNull(vm.uiState.value.savedProfile)
+        assertEquals(UserProfile(), vm.uiState.value.draft)
+        assertTrue(vm.uiState.value.cleared)
+        assertFalse(vm.uiState.value.busy)
     }
 }

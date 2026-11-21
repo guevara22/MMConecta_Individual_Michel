@@ -19,9 +19,23 @@ Este repositorio inicia una continuación individual autorizada del trabajo grup
 
 La aplicación sigue MVVM: las pantallas muestran la interfaz y envían acciones, los `ViewModel` mantienen el estado y la lógica, y los `Repository` guardan o recuperan los datos locales.
 
+## Consumo de API REST
+
+La sección **Novedades desde API** consulta publicaciones de demostración desde
+[JSONPlaceholder](https://jsonplaceholder.typicode.com/posts). La conexión se realiza con Retrofit y sigue la misma separación MVVM:
+
+- `PostsApiService` define la consulta HTTP.
+- `RemotePostsRepository` obtiene las publicaciones.
+- `PostsViewModel` controla carga, error y reintento.
+- `PostsScreen` muestra el resultado, el estado de carga o un mensaje para reintentar.
+
+La app muestra hasta 20 publicaciones para mantener la lista clara durante la demostración.
+
 ## Verificación local
 
 ```bash
 ./gradlew testDebugUnitTest
 ./gradlew connectedDebugAndroidTest
 ```
+
+Las pruebas unitarias incluyen validación de perfil, favoritos, notificaciones y carga de publicaciones desde API, incluyendo el caso de error y reintento. Las pruebas instrumentadas verifican navegación, accesibilidad, catálogo y persistencia local en el emulador.

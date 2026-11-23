@@ -10,6 +10,7 @@ Este repositorio inicia una continuación individual autorizada del trabajo grup
 
 - Catálogo filtrable por categoría, vista de detalle y favoritos persistentes.
 - Sección de novedades con publicaciones de prueba consumidas desde JSONPlaceholder mediante Retrofit.
+- Gestión de talleres con CRUD conectado a un microservicio propio en Spring Boot y base H2.
 - Perfil con validación de nombre, correo, tipo de negocio e intereses.
 - Persistencia local de perfil, favoritos e imagen de prueba, incluyendo reinicio del perfil guardado.
 - Cámara mediante el recurso nativo del dispositivo y notificación local con permiso en Android 13 o superior.
@@ -17,7 +18,9 @@ Este repositorio inicia una continuación individual autorizada del trabajo grup
 
 ## Organización
 
-La aplicación sigue MVVM: las pantallas muestran la interfaz y envían acciones, los `ViewModel` mantienen el estado y la lógica, y los `Repository` guardan o recuperan los datos locales.
+La aplicación sigue MVVM: las pantallas muestran la interfaz y envían acciones, los `ViewModel` mantienen el estado y la lógica, y los `Repository` guardan o recuperan datos locales y remotos.
+
+El directorio `backend/` contiene el microservicio Spring Boot. Utiliza H2 en memoria para la demostración y expone el CRUD de talleres.
 
 ## Consumo de API REST
 
@@ -31,11 +34,32 @@ La sección **Novedades desde API** consulta publicaciones de demostración desd
 
 La app muestra hasta 20 publicaciones para mantener la lista clara durante la demostración.
 
+## Microservicio propio
+
+El backend se inicia desde la raíz del repositorio:
+
+```bash
+./gradlew -p backend bootRun
+```
+
+En el emulador Android, la app se conecta a `http://10.0.2.2:8080/`, que apunta al backend ejecutado en el computador local.
+
+| Método | Endpoint | Uso |
+|---|---|---|
+| GET | `/api/workshops` | Lista los talleres. |
+| GET | `/api/workshops/{id}` | Obtiene un taller. |
+| POST | `/api/workshops` | Crea un taller. |
+| PUT | `/api/workshops/{id}` | Actualiza un taller. |
+| DELETE | `/api/workshops/{id}` | Elimina un taller. |
+
+La pantalla **Gestionar talleres** permite ejecutar estas operaciones desde la app. JSONPlaceholder se conserva como API externa, separada de este microservicio.
+
 ## Verificación local
 
 ```bash
 ./gradlew testDebugUnitTest
 ./gradlew connectedDebugAndroidTest
+./gradlew -p backend test
 ```
 
-Las pruebas unitarias incluyen validación de perfil, favoritos, notificaciones y carga de publicaciones desde API, incluyendo el caso de error y reintento. Las pruebas instrumentadas verifican navegación, accesibilidad, catálogo y persistencia local en el emulador.
+Las pruebas unitarias incluyen validación de perfil, favoritos, notificaciones, publicaciones REST y talleres. Las pruebas del backend verifican el flujo CRUD. Las pruebas instrumentadas verifican navegación, accesibilidad, catálogo y persistencia local en el emulador.

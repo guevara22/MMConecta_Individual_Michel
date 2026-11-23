@@ -36,7 +36,8 @@ fun HomeScreen(state: HomeUiState, onCategorySelected: (String) -> Unit, onConte
     onRetryFavorites: () -> Unit,
     notificationsState: NotificationsUiState,
     onSendNotification: () -> Unit,
-    onApiSelected: () -> Unit = {}
+    onApiSelected: () -> Unit = {},
+    onWorkshopsSelected: () -> Unit = {}
 ) {
     Scaffold { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
@@ -59,6 +60,7 @@ fun HomeScreen(state: HomeUiState, onCategorySelected: (String) -> Unit, onConte
                         OutlinedButton(onClick = onProfileSelected) { Text("Mi perfil") }
                         OutlinedButton(onClick = onApiSelected) { Text("Novedades desde API") }
                     }
+                    OutlinedButton(onClick = onWorkshopsSelected) { Text("Gestionar talleres") }
                 }
                 item {
                     Text("Conocimiento para tu negocio", style = MaterialTheme.typography.headlineSmall)

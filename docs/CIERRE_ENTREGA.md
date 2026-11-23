@@ -1,47 +1,45 @@
-# Revisión para la entrega de MMConecta
+# Revisión final de MMConecta
 
-Fecha de revisión: 1 de noviembre de 2026. Esta lista no sustituye la rúbrica oficial ni acredita una defensa realizada.
+Fecha de revisión: 22 de noviembre de 2026.
 
-## Versión a revisar
+## Versión revisada
 
-Rama: `codex/revision-avances`. PR #12 reúne los cambios de ambas conservando los autores. Michel autorizó finalizar e integrar sin esperar la revisión de Francisca. Esto no acredita una revisión realizada por Francisca.
+- Repositorio individual: `guevara22/MMConecta_Individual_Michel`.
+- Rama de entrega: `main`.
+- Proyecto Android: Kotlin, Jetpack Compose y arquitectura MVVM.
+- Compilación: JDK 21, SDK 35 y emulador API 37.
 
-Para actualizar una copia con el trabajo local guardado:
+`local.properties` pertenece a cada computador y no se comparte en el repositorio.
+
+## Funcionalidades verificadas
+
+1. Catálogo de contenidos de panadería, pastelería y chocolatería, con filtro por categoría, detalle y favoritos.
+2. Formulario de perfil con validación de nombre, correo, tipo de negocio e intereses.
+3. Persistencia local de perfil, favoritos e imagen de prueba; el perfil puede reiniciarse desde la aplicación.
+4. Cámara para tomar una imagen de prueba y mostrarla en el perfil.
+5. Notificación local, con solicitud de permiso en Android 13 o superior.
+6. Navegación entre catálogo, detalle, perfil y novedades, con transiciones visuales.
+7. Consumo de API REST mediante Retrofit en **Novedades desde API**. Se probó carga correcta, error sin conexión y reintento.
+8. CRUD de talleres desde **Gestionar talleres**, conectado al microservicio propio Spring Boot con H2.
+
+## Pruebas ejecutadas
 
 ```sh
-git fetch origin
-git switch codex/revision-avances
-git pull --ff-only origin codex/revision-avances
+./gradlew testDebugUnitTest
+./gradlew connectedDebugAndroidTest
+./gradlew -p backend test
 ```
 
-Entorno usado: JDK 21 para Gradle, SDK 35 para compilar y emulador API 37 para pruebas. La app admite desde API 26. `local.properties` es propio de cada computador y no se comparte.
+Resultado de la última ejecución en emulador API 37: **13 pruebas instrumentadas, 0 errores y 0 fallas**. Las pruebas unitarias Android y la prueba CRUD del backend también finalizaron correctamente.
 
-## Recorrido que ambas deben completar
+## APK
 
-1. Abrir catálogo, cambiar categoría, marcar favorito y abrir detalle. Volver conservando filtro.
-2. Abrir Mi perfil, escribir un nombre/correo incorrecto y guardar para ver errores. Corregir, elegir negocio/intereses y guardar. Cerrar y reabrir: comprobar datos.
-3. En Nombre pulsar Siguiente: debe enfocar Correo. Listo termina la edición sin guardar. Comprobar que Guardar siga accesible con el teclado.
-4. Tomar una imagen de prueba; cancelar una segunda captura y comprobar que la primera se conserva.
-5. Autorizar notificaciones y enviar aviso. Denegar o bloquear y comprobar el mensaje correspondiente. Tocar el aviso con la app en segundo plano y cerrada.
-6. Revisar catálogo con anchos de móvil y tablet, orientación horizontal y texto grande. Verificar lectura, controles y contraste con el dispositivo real que se usará.
-7. Registrar versión, resultado y observaciones. La revisión de Francisca puede hacerse posteriormente; Michel autorizó integrar sin esperarla.
+- `app/build/outputs/apk/debug/app-debug.apk`: APK firmada con la clave de depuración y utilizable para instalar en un teléfono o emulador.
+- `app/build/outputs/apk/release/app-release-unsigned.apk`: compilación release sin firma de publicación.
 
-## Correspondencia con lo estudiado
+## Pendientes manuales antes de enviar
 
-- MVVM, Compose, Material 3, StateFlow, navegación y validaciones: implementados.
-- Persistencia: preferencias para perfil/favoritos y archivo interno para la imagen. EP3 admite Room u otro mecanismo; falta contrastar la rúbrica detallada EP2 de DSY1105.
-- Guía 9: catálogo adaptado mediante Window Size Classes. Perfil y detalle limitan ancho de lectura.
-- Guía 10: NavHost/NavController y barras superiores; no se replica el menú inferior ni el sistema de eventos del ejercicio.
-- Guía 11: formulario y errores mediante ViewModel; no se replica una pantalla de resumen ni contraseña porque el perfil no implementa autenticación.
-- Guía 7: usa Trello y repositorio privado en su ejercicio. Aquí se utilizan Issues y repositorio público; confirmar instrucción de entrega con el docente.
-- Sin Gemini, IA ni backend en la aplicación. Las dependencias de pruebas no añaden servicios a la app.
-
-## Pendientes que no se pueden acreditar automáticamente
-
-- Rúbrica EP2 original: el PDF de EP2 localizado anteriormente corresponde a FullStack, no Móviles.
-- Ejecución en el computador de cada integrante; revisión posterior de Francisca cuando esté disponible.
-- Comprobación manual de teclado, toque de notificación, lector de pantalla y teléfono físico.
-- Defensa: cada estudiante explica y modifica validación, estado, persistencia y recursos nativos en 15 minutos, según EP3.
-- Confirmar fecha/hora, acceso del profesor, formato de entrega y recepción en el campus. El día 31 mencionado antes era provisional; no se presenta como plazo verificado.
-
-El APK debug permite pruebas; no es una publicación en Play Store ni reemplaza el código solicitado por el profesor.
+1. Generar una APK release firmada con `.jks`, como exige la pauta oficial EP4.
+2. Medir la cobertura de la lógica para contrastarla con el 80% solicitado por la pauta.
+3. Grabar o tomar capturas finales de catálogo, perfil, cámara, notificación, novedades API y CRUD como respaldo.
+4. Instalar la APK final en el dispositivo que se usará para la demostración.

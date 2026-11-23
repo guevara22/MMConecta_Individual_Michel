@@ -21,6 +21,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import cl.michel.mmconecta.repository.LocalProfileRepository
 import cl.michel.mmconecta.repository.LocalFavoritesRepository
 import cl.michel.mmconecta.repository.RemotePostsRepository
+import cl.michel.mmconecta.repository.RemoteWorkshopsRepository
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -39,6 +40,8 @@ import cl.michel.mmconecta.ui.home.HomeScreen
 import cl.michel.mmconecta.viewmodel.HomeViewModel
 import cl.michel.mmconecta.viewmodel.PostsViewModel
 import cl.michel.mmconecta.ui.posts.PostsScreen
+import cl.michel.mmconecta.viewmodel.WorkshopsViewModel
+import cl.michel.mmconecta.ui.workshops.WorkshopsScreen
 import cl.michel.mmconecta.ui.theme.MMConectaTheme
 
 class MainActivity : ComponentActivity() {
@@ -62,6 +65,9 @@ class MainActivity : ComponentActivity() {
                 val postsViewModel: PostsViewModel = viewModel(factory = viewModelFactory {
                     initializer { PostsViewModel(RemotePostsRepository()) }
                 })
+                val workshopsViewModel: WorkshopsViewModel = viewModel(factory = viewModelFactory {
+                    initializer { WorkshopsViewModel(RemoteWorkshopsRepository()) }
+                })
                 val photoState by photoViewModel.uiState.collectAsStateWithLifecycle()
                 val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) {
                     photoViewModel.onCameraResult(it)
@@ -74,6 +80,7 @@ class MainActivity : ComponentActivity() {
                 }
                 val notificationsState by notificationsViewModel.uiState.collectAsStateWithLifecycle()
                 val postsState by postsViewModel.uiState.collectAsStateWithLifecycle()
+                val workshopsState by workshopsViewModel.uiState.collectAsStateWithLifecycle()
                 val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
                 val state by homeViewModel.uiState.collectAsStateWithLifecycle()
                 val navController = rememberNavController()
@@ -118,6 +125,20 @@ class MainActivity : ComponentActivity() {
                             onBack = { navController.popBackStack() }
                         )
                     }
+                    composable("talleres") {
+                        WorkshopsScreen(
+                            state = workshopsState,
+                            onTitleChanged = workshopsViewModel::changeTitle,
+                            onCategoryChanged = workshopsViewModel::changeCategory,
+                            onDescriptionChanged = workshopsViewModel::changeDescription,
+                            onSave = workshopsViewModel::saveWorkshop,
+                            onDelete = workshopsViewModel::deleteSelectedWorkshop,
+                            onClear = workshopsViewModel::clearForm,
+                            onSelect = workshopsViewModel::selectWorkshop,
+                            onRetry = workshopsViewModel::loadWorkshops,
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
                     composable(
                         route = "detalle/{contentId}",
                         arguments = listOf(navArgument("contentId") { type = NavType.StringType })
@@ -142,7 +163,8 @@ class MainActivity : ComponentActivity() {
                                     notificationsViewModel.sendTestNotification()
                                 }
                             },
-                            onApiSelected = { navController.navigate("novedades-api") { launchSingleTop = true } }
+                            onApiSelected = { navController.navigate("novedades-api") { launchSingleTop = true } },
+                            onWorkshopsSelected = { navController.navigate("talleres") { launchSingleTop = true } }
                         )
                     }
                 }

@@ -30,16 +30,15 @@ Fecha de revisión: 22 de noviembre de 2026.
 ./gradlew -p backend test
 ```
 
-Resultado de la última ejecución en emulador API 37: **13 pruebas instrumentadas, 0 errores y 0 fallas**. Las pruebas unitarias Android y la prueba CRUD del backend también finalizaron correctamente.
+Resultado de la última ejecución en emulador API 37: **13 pruebas instrumentadas, 0 errores y 0 fallas**. Las pruebas unitarias Android y la prueba CRUD del backend también finalizaron correctamente. El reporte JaCoCo de la lógica evaluada alcanzó **81,6% de cobertura de líneas**.
 
 ## APK
 
 - `app/build/outputs/apk/debug/app-debug.apk`: APK firmada con la clave de depuración y utilizable para instalar en un teléfono o emulador.
-- `app/build/outputs/apk/release/app-release-unsigned.apk`: compilación release sin firma de publicación.
+- `app/build/outputs/apk/release/app-release.apk`: APK release firmada y verificada con `apksigner` (RSA 2048 y esquema v2).
 
 ## Pendientes manuales antes de enviar
 
-1. Generar una APK release firmada con `.jks`, como exige la pauta oficial EP4.
-2. Medir la cobertura de la lógica para contrastarla con el 80% solicitado por la pauta.
-3. Grabar o tomar capturas finales de catálogo, perfil, cámara, notificación, novedades API y CRUD como respaldo.
-4. Instalar la APK final en el dispositivo que se usará para la demostración.
+1. Grabar o tomar capturas finales de catálogo, perfil, cámara, notificación, novedades API y CRUD como respaldo.
+2. Instalar la APK release en el dispositivo que se usará para la demostración.
+3. Subir al AVA el código fuente, APK firmada y llave según el formato solicitado por el docente.

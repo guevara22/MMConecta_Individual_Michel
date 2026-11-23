@@ -58,8 +58,19 @@ La pantalla **Gestionar talleres** permite ejecutar estas operaciones desde la a
 
 ```bash
 ./gradlew testDebugUnitTest
+./gradlew jacocoDebugUnitTestReport
 ./gradlew connectedDebugAndroidTest
 ./gradlew -p backend test
 ```
 
-Las pruebas unitarias incluyen validación de perfil, favoritos, notificaciones, publicaciones REST y talleres. Las pruebas del backend verifican el flujo CRUD. Las pruebas instrumentadas verifican navegación, accesibilidad, catálogo y persistencia local en el emulador.
+Las pruebas unitarias incluyen validación de perfil, favoritos, notificaciones, publicaciones REST y talleres. El reporte JaCoCo se genera en `app/build/reports/jacoco/jacocoDebugUnitTestReport/html/index.html`; la última ejecución cubrió **81,6%** de las líneas de la lógica evaluada. Las pruebas del backend verifican el flujo CRUD. Las pruebas instrumentadas verifican navegación, accesibilidad, catálogo y persistencia local en el emulador.
+
+## APK release firmada
+
+La APK release se genera con:
+
+```bash
+./gradlew assembleRelease
+```
+
+La configuración de firma se encuentra en `app/build.gradle.kts` y lee una clave local desde `keystore.properties`. Se incluye `keystore.properties.example` como plantilla; las claves y contraseñas reales no se suben al repositorio público.

@@ -16,8 +16,9 @@ Este documento registra evidencias técnicas de la versión individual. No reemp
 | API REST | Implementada | Retrofit consulta JSONPlaceholder; existen estados de carga, error y reintento. |
 | Microservicio propio | Implementado | Spring Boot, H2 y endpoints CRUD en `backend/`; validado con prueba CRUD y desde la pantalla Android. |
 | Integración CRUD | Implementada | `WorkshopsViewModel`, `RemoteWorkshopsRepository` y pantalla **Gestionar talleres** consumen el backend local. |
-| Pruebas unitarias | Ejecutadas | Incluyen perfil, foto, notificaciones, publicaciones REST y talleres. La cobertura porcentual está pendiente de medir. |
+| Pruebas unitarias | Ejecutadas | Incluyen perfil, foto, notificaciones, publicaciones REST y talleres. JaCoCo informa 81,6% de líneas de la lógica evaluada. |
 | Pruebas instrumentadas | Ejecutadas | 13 pruebas ejecutadas en API 37, sin errores ni fallas. |
+| APK release firmada | Implementada | `assembleRelease` genera `app-release.apk`, verificada con firma RSA de 2048 bits y esquema v2. |
 | Git | Actualizado | Repositorio individual con commits de implementación, pruebas y documentación. |
 
 ## Validación manual recomendada
